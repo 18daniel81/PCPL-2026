@@ -1,0 +1,4 @@
+colorama==0.4.6
+pytest==9.2.0
+pytest-bdd==9.0.1
+python-telegram-bot==22.8
