@@ -1,15 +1,15 @@
 # Парадигмы и конструкции языков программирования
 
-Лабораторные работы и домашнее задание, 2026 год. В каждой папке есть отчёт в формате Word.
+Лабораторные работы и ДЗ содержат отчёты Word, рубежные контроли — PDF.
 
 | Работа | Тема | Запуск из корня проекта |
 | --- | --- | --- |
-| [№ 1](lab1/) | Биквадратное уравнение | `python lab1/procedural.py 1 -5 4` |
-| [№ 2](lab2/) | Геометрические фигуры | `python lab2/main.py` |
-| [№ 3–4](lab34/) | Обработка вакансий | `python lab34/lab_python_fp/process_data.py` |
-| [№ 5](lab5/) | Модульные тесты и BDD | `python -m pytest lab5 -v` |
-| [№ 6](lab6/) | Фабричный метод | `python -m pytest lab6 -v` |
-| [№ 7](lab7/) | Telegram-бот | `python lab7/bot.py` |
+| [№ 1](LABS/lab1/) | Биквадратное уравнение | `python LABS/lab1/procedural.py 1 -5 4` |
+| [№ 2](LABS/lab2/) | Геометрические фигуры | `python LABS/lab2/main.py` |
+| [№ 3–4](LABS/lab34/) | Обработка вакансий | `python LABS/lab34/lab_python_fp/process_data.py` |
+| [№ 5](LABS/lab5/) | Модульные тесты и BDD | `python -m pytest lab5 -v` |
+| [№ 6](LABS/lab6/) | Фабричный метод | `python -m pytest lab6 -v` |
+| [№ 7](LABS/lab7/) | Telegram-бот | `python LABS/lab7/bot.py` |
 | [ДЗ](homework/) | Калькулятор среднего балла | `node homework/grades.js 5 4 3` |
 
 ## Подготовка
@@ -22,6 +22,16 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-Перед запуском № 3–4 выполните `python lab34/download_data.py`. Скрипт скачает [набор вакансий курса](https://github.com/ugapanyuk/BKIT_2021/blob/main/notebooks/fp/files/data_light.json). Зарплаты в примере генерируются случайно.
+Перед запуском № 3–4 выполните `python LABS/lab34/download_data.py`. Скрипт скачает [набор вакансий курса](https://github.com/ugapanyuk/BKIT_2021/blob/main/notebooks/fp/files/data_light.json). Зарплаты в примере генерируются случайно.
 
-В № 7 по умолчанию запускается локальный пример. Для подключения к Telegram выполните `python lab7/bot.py --live` и введите токен при запросе. Не сохраняйте токен в репозитории.
+В № 7 по умолчанию запускается локальный пример. Для подключения к Telegram выполните `python LABS/lab7/bot.py --live` и введите токен при запросе. Не сохраняйте токен в репозитории.
+
+## Рубежные контроли
+
+Предметная область № 2 — школьник и класс. Буква задаёт набор из трёх запросов. Используйте кириллицу А, Б, В, Г, Д или Е. Без аргумента программа выводит все наборы.
+
+- [РК1](RK/RK1/) — `python RK/RK1/rk1.py А`
+- [РК2](RK/RK2/) — `python RK/RK2/rk2.py А`
+- Три теста — `python -m unittest discover -s RK/RK2 -v`
+
+[Условия обеих работ](https://github.com/ugapanyuk/courses_current/tree/main/python/rk/pcpl)
