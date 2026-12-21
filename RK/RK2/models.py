@@ -2,38 +2,39 @@ from dataclasses import dataclass
 
 
 @dataclass
-class Pupil:
+class Computer:
     id: int
-    surname: str
-    points: int
-    class_id: int
+    name: str
+    ram_gb: int
+    room_id: int
 
 
 @dataclass
-class SchoolClass:
+class DisplayClass:
     id: int
     name: str
 
 
 @dataclass
-class Enrollment:
-    pupil_id: int
-    class_id: int
+class Access:
+    computer_id: int
+    room_id: int
 
 
-classes = [
-    SchoolClass(1, "Академический класс"),
-    SchoolClass(2, "Лицейская группа"),
-    SchoolClass(3, "Инженерный класс"),
+rooms = [
+    DisplayClass(1, "Дисплейный класс 101"),
+    DisplayClass(2, "Класс графики"),
+    DisplayClass(3, "Лаборатория сетей"),
 ]
-pupils = [
-    Pupil(1, "Соколов", 80, 1),
-    Pupil(2, "Андреев", 91, 2),
-    Pupil(3, "Белова", 85, 1),
-    Pupil(4, "Антонов", 90, 3),
+computers = [
+    Computer(1, "Атлас", 8, 1),
+    Computer(2, "Вектор", 16, 1),
+    Computer(3, "Спектр", 16, 1),
+    Computer(4, "Альфа", 32, 2),
+    Computer(5, "Байт", 8, 3),
 ]
-# Школьник может посещать занятия и в другом классе.
+# Удалённый доступ из аудиторий задаётся отдельно от размещения.
 links = [
-    Enrollment(1, 1), Enrollment(1, 3),
-    Enrollment(2, 2), Enrollment(3, 1), Enrollment(4, 3),
+    Access(1, 1), Access(1, 3), Access(2, 1),
+    Access(4, 2), Access(5, 3),
 ]

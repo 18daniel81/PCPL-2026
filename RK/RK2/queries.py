@@ -1,50 +1,25 @@
-def relations(pupils, classes, links):
-    names = {c.id: c.name for c in classes}
-    people = {p.id: p.surname for p in pupils}
-    one = [(p.surname, names[p.class_id]) for p in pupils]
-    many = [(people[e.pupil_id], names[e.class_id]) for e in links]
-    return one, many
-
-
-def grouped(rows, by_prefix):
-    return {c: [s for s, name in rows if name == c]
-            for _, c in rows if (c.startswith("А") if by_prefix
-                                 else "класс" in c.lower().split())}
-
-
-def first(rows, variant):
-    if variant == "А":
-        return sorted(rows, key=lambda pair: pair[1])
-    if variant == "Б":
-        return sorted(rows)
-    if variant == "В":
-        return [(s, c) for s, c in rows if s.startswith("А")]
-    if variant == "Д":
-        return [(s, c) for s, c in rows if s.endswith("ов")]
-    return grouped(rows, variant == "Г")
-
-
-def second(pupils, classes, variant):
-    functions = {
-        "А": sum, "Б": len, "В": min, "Г": max,
-        "Д": lambda xs: sum(xs) / len(xs),
-        "Е": lambda xs: round(sum(xs) / len(xs), 2),
+def class_computers(computers, rooms):
+    by_room = {
+        room.name: [pc.name for pc in computers if pc.room_id == room.id]
+        for room in rooms if "класс" in room.name.casefold().split()
     }
-    result = []
-    for c in classes:
-        xs = [p.points for p in pupils if p.class_id == c.id]
-        if xs or variant in "АБ":
-            result.append((c.name, functions[variant](xs)))
-    return sorted(result, key=lambda pair: pair[1], reverse=True)
+    return by_room
 
 
-def third(rows, variant):
-    if variant in "АД":
-        return grouped(rows, variant == "Д")
-    if variant == "В":
-        return sorted(rows)
-    if variant == "Г":
-        return sorted(rows, key=lambda pair: pair[1])
-    return {s: [c for name, c in rows if name == s]
-            for s, _ in rows if (s.endswith("ов") if variant == "Б"
-                                  else s.startswith("А"))}
+def mean_ram(computers, rooms):
+    averages = []
+    for room in rooms:
+        sizes = [pc.ram_gb for pc in computers if pc.room_id == room.id]
+        if sizes:
+            averages.append((room.name, round(sum(sizes) / len(sizes), 2)))
+    by_ram = sorted(averages, key=lambda row: row[1], reverse=True)
+    return by_ram
+
+
+def available(computers, rooms, links):
+    names = {room.id: room.name for room in rooms}
+    by_name = {
+        pc.name: [names[x.room_id] for x in links if x.computer_id == pc.id]
+        for pc in computers if pc.name.upper().startswith("А")
+    }
+    return by_name

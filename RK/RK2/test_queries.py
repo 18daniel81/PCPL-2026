@@ -1,41 +1,40 @@
 import unittest
-from models import SchoolClass, Pupil, Enrollment
-from queries import relations, first, second, third
+from models import Computer, DisplayClass, Access
+from queries import class_computers, mean_ram, available
 
 
 class QueryTests(unittest.TestCase):
     def setUp(self):
-        self.classes = [SchoolClass(1, "Б класс"), SchoolClass(2, "А класс")]
-        self.pupils = [Pupil(1, "Алов", 3, 1), Pupil(2, "Белов", 8, 2),
-                       Pupil(3, "Исаева", 7, 1)]
-        links = [Enrollment(1, 1), Enrollment(1, 2), Enrollment(2, 2)]
-        self.one, self.many = relations(self.pupils, self.classes, links)
+        self.rooms = [
+            DisplayClass(1, "Класс 1"),
+            DisplayClass(2, "Медиакласс"),
+            DisplayClass(3, "Второй класс"),
+        ]
+        self.pcs = [
+            Computer(1, "Аист", 8, 1),
+            Computer(2, "Бета", 8, 1),
+            Computer(3, "Гамма", 16, 1),
+            Computer(4, "Алмаз", 32, 2),
+        ]
 
-    def test_primary(self):
-        self.assertEqual(first(self.one, "А")[0], ("Белов", "А класс"))
-        self.assertEqual(first(self.one, "В"), [("Алов", "Б класс")])
-        self.assertEqual(first(self.one, "Г"), {"А класс": ["Белов"]})
-        self.assertEqual(first(self.one, "Б"), sorted(self.one))
-        self.assertEqual(first(self.one, "Д"), self.one[:2])
-        self.assertEqual(first(self.one, "Е")["Б класс"], ["Алов", "Исаева"])
+    def test_class_word(self):
+        result = class_computers(self.pcs, self.rooms)
+        self.assertEqual(result, {
+            "Класс 1": ["Аист", "Бета", "Гамма"],
+            "Второй класс": [],
+        })
 
-    def test_points(self):
-        for v, expected in zip("АБВГДЕ", [10, 2, 3, 7, 5, 5]):
-            rows = second(self.pupils, self.classes, v)
-            self.assertEqual(dict(rows)["Б класс"], expected)
-            self.assertGreaterEqual(rows[0][1], rows[1][1])
-        self.pupils.append(Pupil(4, "Ким", 1, 1))
-        self.assertEqual(dict(second(self.pupils, self.classes, "Е"))["Б класс"],
-                         3.67)
+    def test_mean_and_order(self):
+        result = mean_ram(self.pcs, self.rooms)
+        self.assertEqual(result, [("Медиакласс", 32), ("Класс 1", 10.67)])
 
-    def test_extra_classes(self):
-        both = ["Б класс", "А класс"]
-        self.assertEqual(third(self.many, "Е"), {"Алов": both})
-        self.assertEqual(third(self.many, "Б")["Алов"], both)
-        self.assertEqual(third(self.many, "В"), sorted(self.many))
-        self.assertEqual(third(self.many, "Г")[-1], ("Алов", "Б класс"))
-        self.assertEqual(third(self.many, "А")["Б класс"], ["Алов"])
-        self.assertEqual(third(self.many, "Д"), {"А класс": ["Алов", "Белов"]})
+    def test_access(self):
+        links = [Access(1, 1), Access(1, 3), Access(2, 1), Access(4, 2)]
+        result = available(self.pcs, self.rooms, links)
+        self.assertEqual(result, {
+            "Аист": ["Класс 1", "Второй класс"],
+            "Алмаз": ["Медиакласс"],
+        })
 
 
 if __name__ == "__main__":
